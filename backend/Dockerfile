@@ -26,6 +26,12 @@ ENV PATH=$PATH:/root/go/bin
 ENV GOPROXY=direct,https://proxy.golang.org
 ENV GOSUMDB=off
 
+# Install gau (GetAllURLs). The generic tool executor runs commands inside
+# this backend container, so installing it only on the host is not sufficient.
+RUN go install github.com/lc/gau/v2/cmd/gau@latest && \
+    ln -sf /root/go/bin/gau /usr/local/bin/gau && \
+    test -x /usr/local/bin/gau
+
 # Install shuffledns and massdns (continue on failure for network resilience)
 RUN (go install -v github.com/projectdiscovery/shuffledns/cmd/shuffledns@latest && \
     echo "✅ shuffledns installed") || echo "❌ shuffledns failed" || true

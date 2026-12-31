@@ -71,7 +71,8 @@ RUN curl -sL https://github.com/owasp-amass/amass/releases/download/v4.2.0/amass
 
 # Install gau via go (binary download has glibc issues on Alpine)
 RUN go install github.com/lc/gau/v2/cmd/gau@latest && \
-    ln -sf /root/go/bin/gau /usr/local/bin/gau
+    ln -sf /root/go/bin/gau /usr/local/bin/gau && \
+    test -x /usr/local/bin/gau
 
 # Install feroxbuster binary
 RUN curl -sL https://github.com/epi052/feroxbuster/releases/download/v2.11.0/x86_64-linux-feroxbuster.tar.gz -o /tmp/feroxbuster.tar.gz && \
